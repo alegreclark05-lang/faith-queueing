@@ -1,0 +1,958 @@
+
+
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+
+
+
+:root {
+    --navy: #102C65;
+    --blue: #1B4196;
+    --white: #fff;
+    --peach: #F3C794;
+    --gold: #E8D59A;
+    --green: #74AE28;
+    --slate: #7A8C99;
+    --bg: #F4F6F9;
+    --ink: #243047;
+    --muted: #718096;
+    --line: #E2E7EF;
+    --red: #C94B4B;
+}
+
+
+/* ==========================================
+   3. GLOBAL STYLES
+========================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+/* ==========================================
+   4. HEADER AND NAVIGATION
+========================================== */
+
+.site-header {
+    height: auto;
+    min-height: 78px;
+    background: var(--navy);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 12px max(4vw, 24px);
+    gap: 20px;
+}
+
+
+/* Brand */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: #fff;
+    min-width: 0;
+}
+
+.brand img {
+    width: 54px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.brand b {
+    display: block;
+    font: 800 15px Manrope;
+    letter-spacing: .6px;
+}
+
+.brand small {
+    display: block;
+    color: var(--gold);
+    font-size: 9px;
+    letter-spacing: .5px;
+    margin-top: 3px;
+}
+
+
+/* Navigation */
+
+.site-header nav {
+    display: flex;
+    gap: 22px;
+    align-items: center;
+}
+
+.site-header nav a {
+    font-size: 12px;
+    color: #E6ECF7;
+}
+
+.site-header nav a:hover,
+.site-header nav a.active {
+    color: var(--gold);
+}
+
+
+/* ==========================================
+   5. HERO SECTION
+========================================== */
+
+.hero {
+    min-height: 560px;
+
+    background: linear-gradient(
+        120deg,
+        #102C65 0%,
+        #1B4196 100%
+    );
+
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    padding: 55px 20px;
+
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-inner {
+    max-width: 760px;
+    position: relative;
+    z-index: 1;
+}
+
+.hero-logo {
+    width: min(390px, 78vw);
+    max-height: 160px;
+    object-fit: contain;
+    margin-bottom: 22px;
+}
+
+.eyebrow {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    margin: 0 0 12px;
+    color: var(--gold);
+}
+
+.eyebrow.blue {
+    color: var(--blue);
+}
+
+.hero h1 {
+    font: 800 clamp(36px, 6vw, 60px)/1.12 Manrope;
+    margin: 10px 0 18px;
+}
+
+.hero h1 em {
+    font-style: normal;
+    color: var(--gold);
+}
+
+.hero-copy {
+    max-width: 590px;
+    margin: 0 auto 28px;
+    color: #E2E9F6;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.hero-secondary {
+    display: block;
+    color: #E8D59A;
+    font-size: 12px;
+    margin-top: 19px;
+}
+
+
+/* ==========================================
+   6. BUTTONS
+========================================== */
+
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+
+    border: 0;
+    border-radius: 7px;
+
+    padding: 13px 19px;
+
+    font: 700 11px 'DM Sans';
+    cursor: pointer;
+
+    transition: .18s;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.04);
+}
+
+.btn-gold {
+    background: var(--peach);
+    color: var(--navy);
+}
+
+.btn-primary {
+    background: var(--navy);
+    color: white;
+}
+
+.btn-green {
+    background: var(--green);
+    color: white;
+}
+
+.btn-outline {
+    background: white;
+    border: 1px solid var(--line);
+    color: var(--navy);
+}
+
+.btn-reject {
+    background: #FBE7E7;
+    color: #A42F2F;
+}
+
+
+/* ==========================================
+   7. GENERAL SECTIONS
+========================================== */
+
+.section {
+    padding-top: 65px;
+    padding-bottom: 70px;
+}
+
+.container {
+    width: min(1120px, 92%);
+    margin: 0 auto;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.section-heading h2,
+.page-intro h1 {
+    font: 800 clamp(27px, 4vw, 36px) Manrope;
+    color: var(--navy);
+    margin: 0 0 10px;
+}
+
+.section-heading > p:last-child,
+.page-intro > p:last-child {
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--muted);
+}
+
+
+/* ==========================================
+   8. HOW IT WORKS / STEP CARDS
+========================================== */
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 17px;
+}
+
+.step-card,
+.panel,
+.stat-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+}
+
+.step-card {
+    padding: 25px;
+}
+
+.step-card > span {
+    display: grid;
+    place-items: center;
+
+    width: 35px;
+    height: 35px;
+
+    border-radius: 9px;
+    background: #F7EBD8;
+
+    color: var(--navy);
+    font: 800 12px Manrope;
+}
+
+.step-card h3 {
+    font: 700 16px Manrope;
+    color: var(--navy);
+    margin: 18px 0 8px;
+}
+
+.step-card p {
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--muted);
+    margin: 0;
+}
+
+
+/* ==========================================
+   9. FOOTER
+========================================== */
+
+.footer {
+    background: var(--navy);
+    color: #DCE5F4;
+
+    padding: 20px max(4vw, 24px);
+
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+
+    font-size: 10px;
+    letter-spacing: .4px;
+}
+
+
+/* ==========================================
+   10. PAGE LAYOUT
+========================================== */
+
+.page-wrap {
+    padding-top: 42px;
+    padding-bottom: 65px;
+}
+
+.page-intro {
+    margin-bottom: 25px;
+}
+
+.page-intro h1 {
+    margin-bottom: 8px;
+}
+
+.page-intro > p:last-child {
+    max-width: 720px;
+    margin: 0;
+}
+
+.row-intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 20px;
+}
+
+
+/* ==========================================
+   11. PANELS
+========================================== */
+
+.panel {
+    padding: 25px;
+    box-shadow: 0 8px 28px #102C6508;
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.panel-heading h2 {
+    font: 700 18px Manrope;
+    color: var(--navy);
+    margin: 0 0 5px;
+}
+
+.panel-heading p {
+    font-size: 11px;
+    color: var(--muted);
+    margin: 0;
+}
+
+.step-pill {
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+
+    color: var(--blue);
+    background: #EEF2FA;
+
+    border-radius: 20px;
+    padding: 8px 11px;
+
+    white-space: nowrap;
+}
+
+
+/* ==========================================
+   12. REGISTRATION FORM
+========================================== */
+
+.form-panel {
+    max-width: 850px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 19px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--navy);
+}
+
+.field.full {
+    grid-column: 1 / -1;
+}
+
+.field input,
+.field select {
+    width: 100%;
+
+    border: 1px solid #D9E0EA;
+    border-radius: 7px;
+
+    padding: 13px 12px;
+
+    background: #fff;
+
+    font: 13px 'DM Sans';
+    color: var(--ink);
+
+    outline: none;
+}
+
+.field input:focus,
+.field select:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px #1B419615;
+}
+
+.field small {
+    font-size: 10px;
+    color: var(--muted);
+    font-weight: 400;
+}
+
+.form-actions,
+.center-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.form-message {
+    font-size: 12px;
+    color: var(--red);
+    margin: 12px 0;
+}
+
+
+/* ==========================================
+   13. APPLICATION STATUS
+========================================== */
+
+.status-panel {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+.status-icon {
+    width: 58px;
+    height: 58px;
+
+    border-radius: 50%;
+
+    display: grid;
+    place-items: center;
+
+    margin: 0 auto 15px;
+
+    background: #F8EBD8;
+    color: #946000;
+
+    font-size: 25px;
+}
+
+.status-icon.good {
+    background: #E8F2DD;
+    color: #477B19;
+}
+
+.status-icon.bad {
+    background: #FBE7E7;
+    color: #B52D2D;
+}
+
+.status-label {
+    display: inline-block;
+
+    border-radius: 30px;
+    padding: 7px 12px;
+
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .6px;
+}
+
+.status-label.pending {
+    background: #FFF0D8;
+    color: #986000;
+}
+
+.status-label.approved {
+    background: #E7F2DE;
+    color: #477B19;
+}
+
+.status-label.rejected {
+    background: #FBE7E7;
+    color: #B52D2D;
+}
+
+.status-panel h2 {
+    font: 800 23px Manrope;
+    color: var(--navy);
+    margin: 12px 0;
+}
+
+.status-panel p {
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--muted);
+}
+
+.reference-box {
+    margin-top: 18px;
+    padding: 13px;
+
+    background: #F3F5F9;
+    border-radius: 8px;
+
+    font-size: 11px;
+    color: var(--navy);
+}
+
+.center-actions {
+    justify-content: center;
+}
+
+
+/* ==========================================
+   14. DIGITAL QUEUE TICKET
+========================================== */
+
+.ticket-top {
+    text-align: center;
+
+    background: var(--navy);
+    color: white;
+
+    padding: 28px;
+    border-radius: 10px;
+}
+
+.ticket-top small {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: var(--gold);
+}
+
+.ticket-top h2 {
+    font: 800 52px Manrope;
+    margin: 7px 0;
+}
+
+.ticket-top p {
+    font-size: 11px;
+    color: #E6ECF7;
+}
+
+.ticket-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    padding: 22px 3px;
+}
+
+.ticket-details div {
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 9px;
+}
+
+.ticket-details small {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    margin-bottom: 5px;
+}
+
+.ticket-details strong {
+    font-size: 12px;
+    color: var(--navy);
+}
+
+
+/* ==========================================
+   15. QUEUE LEGEND
+========================================== */
+
+.legend {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin: 0 0 18px;
+}
+
+.legend span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    display: inline-block;
+}
+
+.dot.waiting {
+    background: var(--peach);
+}
+
+.dot.processing {
+    background: var(--green);
+}
+
+.dot.completed {
+    background: var(--red);
+}
+
+
+/* ==========================================
+   16. QUEUE SEATS
+========================================== */
+
+.seats-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.seat {
+    min-height: 86px;
+
+    border-radius: 9px;
+    border: 1px solid transparent;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 10px 4px;
+    gap: 5px;
+}
+
+.seat strong {
+    font: 800 16px Manrope;
+    color: var(--navy);
+}
+
+.seat small {
+    font-size: 10px;
+    color: var(--navy);
+}
+
+.seat.waiting {
+    background: #F8DDBD;
+    border-color: #E7BD8C;
+}
+
+.seat.processing {
+    background: #E2EFD3;
+    border-color: #A5C97A;
+}
+
+.seat.completed {
+    background: #F8E1E1;
+    border-color: #E7B4B4;
+}
+
+.empty-state {
+    grid-column: 1 / -1;
+
+    padding: 35px 15px;
+    text-align: center;
+
+    border: 1px dashed #CBD3DF;
+    border-radius: 9px;
+
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.privacy-note {
+    font-size: 10px;
+    color: var(--muted);
+    margin: 18px 0 0;
+}
+
+
+/* ==========================================
+   17. ADMIN DASHBOARD
+========================================== */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 13px;
+    margin-bottom: 18px;
+}
+
+.stat-card {
+    padding: 17px 19px;
+}
+
+.stat-card small {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.stat-card strong {
+    display: block;
+
+    font: 800 27px Manrope;
+    color: var(--navy);
+
+    margin-top: 5px;
+}
+
+.admin-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 17px;
+    align-items: start;
+}
+
+
+/* ==========================================
+   18. PENDING APPLICATIONS
+========================================== */
+
+.pending-list {
+    display: grid;
+    gap: 11px;
+}
+
+.pending-card {
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 14px;
+}
+
+.pending-card h3 {
+    font: 700 14px Manrope;
+    color: var(--navy);
+    margin: 0 0 7px;
+}
+
+.pending-card p {
+    font-size: 11px;
+    color: var(--muted);
+
+    margin: 4px 0;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+.pending-card .reference-text {
+    font-size: 9px;
+    color: var(--slate);
+}
+
+.pending-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.pending-actions .btn {
+    padding: 9px 12px;
+    font-size: 10px;
+}
+
+.admin-controls {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+}
+
+.admin-controls .btn {
+    font-size: 10px;
+}
+
+
+/* ==========================================
+   19. NOTIFICATIONS
+========================================== */
+
+.notice {
+    padding: 12px 14px;
+    border-radius: 8px;
+
+    font-size: 11px;
+    line-height: 1.6;
+
+    margin-bottom: 18px;
+}
+
+.warning-notice {
+    background: #FFF4E5;
+    color: #805719;
+    border: 1px solid #F0D8B4;
+}
+
+
+/* ==========================================
+   20. RESPONSIVE DESIGN
+========================================== */
+
+
+/* Tablets and smaller screens */
+
+@media (max-width: 800px) {
+
+    .admin-columns {
+        grid-template-columns: 1fr;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+/* Mobile devices */
+
+@media (max-width: 600px) {
+
+    .site-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .site-header nav {
+        gap: 16px;
+    }
+
+    .hero {
+        min-height: 510px;
+    }
+
+    .steps {
+        grid-template-columns: 1fr;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .field.full {
+        grid-column: auto;
+    }
+
+    .row-intro {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .panel {
+        padding: 18px;
+    }
+
+    .seats-grid {
+        gap: 6px;
+    }
+
+    .seat {
+        min-height: 68px;
+        padding: 7px 2px;
+    }
+
+    .seat strong {
+        font-size: 12px;
+    }
+
+    .seat small {
+        font-size: 8px;
+    }
+
+    .ticket-top h2 {
+        font-size: 43px;
+    }
+
+    .ticket-details {
+        grid-template-columns: 1fr;
+    }
+
+    .footer {
+        flex-direction: column;
+    }
+
+}
