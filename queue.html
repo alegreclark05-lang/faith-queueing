@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Public Queue | FAITH Colleges</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <script defer src="js/app.js"></script>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="site-header">
+
+        <a class="brand" href="index.html">
+            <img src="images/faith-logo.png" alt="FAITH Colleges logo">
+
+            <span>
+                <b>FAITH COLLEGES</b>
+                <small>ENROLLMENT SERVICES</small>
+            </span>
+        </a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a class="active" href="queue.html">Public Queue</a>
+        </nav>
+
+    </header>
+
+    <main class="container page-wrap">
+
+        <!-- Page Introduction -->
+        <div class="page-intro row-intro">
+
+            <div>
+                <p class="eyebrow blue">LIVE QUEUE MONITOR</p>
+
+                <h1>Enrollment queue</h1>
+
+                <p>
+                    Approved queue tickets only.
+                    Student names and personal information
+                    are not displayed.
+                </p>
+            </div>
+
+            <button
+                class="btn btn-outline"
+                id="refreshQueue"
+                type="button">
+                ↻ Refresh
+            </button>
+
+        </div>
+
+        <!-- Queue Display -->
+        <section class="panel">
+
+            <div class="legend">
+
+                <span>
+                    <i class="dot waiting"></i>
+                    Waiting
+                </span>
+
+                <span>
+                    <i class="dot processing"></i>
+                    Processing
+                </span>
+
+                <span>
+                    <i class="dot completed"></i>
+                    Completed
+                </span>
+
+            </div>
+
+            <div
+                id="publicSeats"
+                class="seats-grid"
+                aria-live="polite">
+            </div>
+
+            <p class="privacy-note">
+                For privacy, this public display shows
+                ticket numbers and status only.
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <span>
+            FAITH COLLEGES · PUBLIC QUEUE DISPLAY
+        </span>
+
+    </footer>
+
+</body>
+</html>

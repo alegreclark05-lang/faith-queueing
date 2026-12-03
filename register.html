@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Registration | FAITH Colleges</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <script defer src="js/app.js"></script>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="site-header">
+
+        <a class="brand" href="index.html">
+            <img src="images/faith-logo.png" alt="FAITH Colleges logo">
+
+            <span>
+                <b>FAITH COLLEGES</b>
+                <small>ENROLLMENT SERVICES</small>
+            </span>
+        </a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="queue.html">Public Queue</a>
+        </nav>
+
+    </header>
+
+    <main class="container page-wrap">
+
+        <!-- Page Introduction -->
+        <div class="page-intro">
+
+            <p class="eyebrow blue">
+                STUDENT PORTAL / REGISTRATION
+            </p>
+
+            <h1>Enter your information</h1>
+
+            <p>
+                Submit your details for registrar validation.
+                You will receive a queue number only after approval.
+            </p>
+
+        </div>
+
+        <!-- Registration Form -->
+        <section class="panel form-panel">
+
+            <div class="panel-heading">
+
+                <div>
+                    <h2>Student information</h2>
+                    <p>Fields marked with * are required.</p>
+                </div>
+
+                <span class="step-pill">APPLICATION</span>
+
+            </div>
+
+            <form id="registrationForm" novalidate>
+
+                <div class="form-grid">
+
+                    <!-- School ID -->
+                    <label class="field full">
+                        Official School ID / Student Number *
+
+                        <input
+                            name="schoolId"
+                            id="schoolId"
+                            required
+                            maxlength="40"
+                            autocomplete="off"
+                            placeholder="e.g. 2026-00123"
+                        >
+
+                        <small>
+                            Use your official school-issued student number.
+                        </small>
+                    </label>
+
+                    <!-- Student Name -->
+                    <label class="field">
+                        First name *
+
+                        <input
+                            name="firstName"
+                            required
+                            maxlength="60"
+                            autocomplete="given-name"
+                        >
+                    </label>
+
+                    <label class="field">
+                        Last name *
+
+                        <input
+                            name="lastName"
+                            required
+                            maxlength="60"
+                            autocomplete="family-name"
+                        >
+                    </label>
+
+                    <!-- Academic Information -->
+                    <label class="field">
+                        Grade level *
+
+                        <select name="grade" required>
+                            <option value="">Select grade level</option>
+                            <option>Grade 11</option>
+                            <option>Grade 12</option>
+                            <option>College</option>
+                        </select>
+                    </label>
+
+                    <label class="field">
+                        Strand / Program / Section *
+
+                        <input
+                            name="strand"
+                            required
+                            maxlength="80"
+                            placeholder="e.g. STEM Engineering"
+                        >
+                    </label>
+
+                    <!-- Purpose -->
+                    <label class="field full">
+                        Purpose of visit *
+
+                        <select name="purpose" required>
+                            <option value="">Select your purpose</option>
+                            <option>Submission of Requirements</option>
+                            <option>Enrollment Verification</option>
+                            <option>Correction of Student Information</option>
+                            <option>Enrollment Inquiry</option>
+                            <option>Payment / Assessment Concern</option>
+                            <option>Other</option>
+                        </select>
+                    </label>
+
+                </div>
+
+                <!-- Form Message -->
+                <p
+                    id="formMessage"
+                    class="form-message"
+                    role="alert">
+                </p>
+
+                <!-- Form Actions -->
+                <div class="form-actions">
+
+                    <a class="btn btn-outline" href="index.html">
+                        Cancel
+                    </a>
+
+                    <button
+                        class="btn btn-primary"
+                        type="submit">
+                        SUBMIT FOR VALIDATION →
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <span>
+            FAITH COLLEGES · VIRTUAL QUEUEING SYSTEM
+        </span>
+
+    </footer>
+
+</body>
+</html>
